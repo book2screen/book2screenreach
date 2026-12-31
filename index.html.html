@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Book2Screen Reach helps authors prepare literary works for consideration by film and television professionals.">
+<title>Book2Screen Reach | From Page to Screen</title>
+<style>
+:root{--navy:#12396b;--blue:#1d5a9e;--sky:#eaf2fb;--ink:#172b45;--muted:#63758b;--line:#e1e9f2;--white:#fff;--shadow:0 18px 50px rgba(22,57,99,.09);--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.65}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.5px;color:var(--navy);font-size:1.12rem}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#1c5798,#0c2c54);display:grid;place-items:center;color:white;font-family:Georgia,serif;font-size:29px;font-weight:700;box-shadow:0 8px 20px #12396b30}.nav-links{display:flex;align-items:center;gap:25px;font-size:.9rem;color:#52657c}.nav-links a:hover{color:var(--blue)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.9rem;transition:.2s}.nav-cta,.btn-primary{background:var(--navy);color:white;box-shadow:0 8px 20px #12396b25}.nav-cta:hover,.btn-primary:hover{background:#1b5796;transform:translateY(-2px)}.menu-toggle{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;color:var(--navy);font-size:1.2rem}
+.hero{background:radial-gradient(circle at 85% 20%,#dceafb 0,transparent 32%),linear-gradient(130deg,#f7faff,#fff 60%);padding:94px 0 86px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:65px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-size:.76rem;text-transform:uppercase;letter-spacing:1.6px;font-weight:800}.eyebrow:before{content:"";width:25px;height:2px;background:#6c9dd0}.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(2.8rem,5vw,4.8rem);line-height:1.06;letter-spacing:-1.8px;color:#102d50;margin:20px 0}.hero h1 span{color:#3977b8}.hero p{font-size:1.08rem;color:var(--muted);max-width:610px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn-secondary{border:1px solid #cbd9e8;color:var(--navy);background:white}.btn-secondary:hover{background:var(--sky)}.hero-note{font-size:.8rem!important;margin-top:20px;color:#8190a2!important}.visual-card{background:white;border:1px solid #e4ecf5;border-radius:26px;padding:30px;box-shadow:var(--shadow);transform:rotate(1deg)}.visual-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.visual-logo{width:54px;height:54px;border-radius:16px;background:var(--navy);color:white;display:grid;place-items:center;font:700 36px Georgia}.visual-tag{font-size:.72rem;color:#4675a5;background:var(--sky);padding:7px 11px;border-radius:99px}.visual-card h3{font:500 1.65rem Georgia;color:var(--navy);margin:24px 0 8px}.visual-card p{font-size:.9rem;margin:0}.steps-mini{display:grid;gap:12px;margin-top:25px}.step-mini{display:flex;align-items:center;gap:12px;background:#f7faff;border-radius:13px;padding:12px}.step-num{width:30px;height:30px;flex:none;border-radius:10px;background:#dceafb;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:.8rem}.step-mini strong{display:block;font-size:.85rem}.step-mini small{color:var(--muted);font-size:.75rem}
+section{padding:82px 0}.section-head{max-width:700px;margin-bottom:36px}.section-head.center{text-align:center;margin-left:auto;margin-right:auto}.section-head h2{font:500 clamp(2rem,3.5vw,3rem)/1.15 Georgia,serif;color:#123456;margin:13px 0}.section-head p{color:var(--muted);margin:0}.soft{background:#f6f9fd}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:0 8px 30px rgba(25,60,100,.045)}.icon-box{width:45px;height:45px;border-radius:14px;background:var(--sky);display:grid;place-items:center;color:var(--blue);font-size:1.2rem;margin-bottom:18px}.card h3{margin:0 0 8px;color:#17395f;font-size:1.08rem}.card p{margin:0;color:var(--muted);font-size:.91rem}.company-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.company{padding:20px;border:1px solid var(--line);border-radius:16px;background:white;min-height:125px}.company strong{display:block;color:#17395f;margin-bottom:7px}.company span{font-size:.82rem;color:var(--muted)}.company-note{margin-top:22px;padding:16px 18px;background:#f2f7fd;border-radius:13px;color:#526a83;font-size:.84rem}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.person{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff}.avatar{height:54px;width:54px;border-radius:17px;background:linear-gradient(145deg,#dceafb,#f4f8fd);display:grid;place-items:center;color:var(--navy);font:600 1.35rem Georgia;margin-bottom:15px}.person h3{font-size:1rem;margin:0;color:#17395f}.person .role{font-size:.79rem;color:var(--blue);font-weight:700;margin:4px 0 10px}.person p{font-size:.82rem;color:var(--muted);margin:0}
+.book-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.book{border:1px solid var(--line);border-radius:17px;padding:19px;background:white;display:flex;flex-direction:column;min-height:220px}.book-cover{height:105px;border-radius:12px;background:linear-gradient(145deg,#e5eef8,#f7faff);display:grid;place-items:center;color:#52759b;font:italic 1.1rem Georgia;margin-bottom:14px}.book h3{font:500 1.05rem Georgia;color:#17395f;margin:0 0 6px}.book p{font-size:.8rem;color:var(--muted);margin:0 0 14px}.book a{font-size:.82rem;font-weight:700;color:var(--blue);margin-top:auto}.book-disclaimer{font-size:.8rem;color:var(--muted);margin-top:20px}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.process-item{border-top:2px solid #b9cde2;padding-top:18px}.process-item b{font-size:.75rem;color:#4d83bb;letter-spacing:1px}.process-item h3{font-size:1rem;color:#17395f;margin:9px 0}.process-item p{font-size:.84rem;color:var(--muted);margin:0}
+.form-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:start}.form-aside{background:linear-gradient(145deg,#12396b,#1b5796);border-radius:22px;padding:30px;color:white}.form-aside h3{font:500 1.8rem Georgia;margin:0 0 13px}.form-aside p{color:#d7e6f7;font-size:.9rem}.form-aside a{color:white;text-decoration:underline}.form-card{border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:.82rem;font-weight:700;color:#344d69}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #d7e1ec;border-radius:11px;font:inherit;font-size:.9rem;color:var(--ink);background:#fff}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #dceafb;border-color:#7da6d2}.form-help{font-size:.76rem;color:var(--muted);margin:13px 0}.form-status{font-size:.86rem;color:#245d40;margin-top:12px;display:none}
+.faq-list{max-width:820px;margin:auto}.faq-item{border-bottom:1px solid var(--line);padding:19px 0}.faq-item summary{cursor:pointer;font-weight:700;color:#17395f}.faq-item p{color:var(--muted);font-size:.9rem;margin:12px 0 0}
+footer{background:#102d50;color:#d8e5f3;padding:55px 0 25px}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px}.footer-brand{color:white}.footer-grid p,.footer-grid a{font-size:.85rem;color:#bdcfe2}.footer-grid h4{color:white;margin:0 0 12px}.footer-links{display:grid;gap:8px}.footer-bottom{border-top:1px solid #ffffff24;margin-top:35px;padding-top:18px;font-size:.76rem;color:#a9bfd7;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:900px){.nav-links{gap:13px;font-size:.82rem}.hero-grid{gap:30px}.company-grid,.team-grid,.book-grid{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.nav{height:68px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:white;padding:18px 24px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.nav-cta{display:none}.hero{padding:65px 0}.hero-grid,.form-wrap{grid-template-columns:1fr}.hero-grid{gap:38px}.visual-card{transform:none}.grid-3,.process{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}section{padding:65px 0}}
+@media(max-width:480px){.container{width:min(100% - 30px,1160px)}.company-grid,.team-grid,.book-grid,.grid-3,.process,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}.hero h1{font-size:2.75rem}.form-card{padding:20px}}
+
+/* Book2Screen Reach — editorial, premium visual system */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{
+ --navy:#1D2925; --blue:#52675B; --sky:#EAEDE7; --ink:#202923;
+ --muted:#69736B; --line:#E3E5DE; --white:#FFFEFA;
+ --shadow:0 22px 60px rgba(31,43,36,.09); --radius:10px;
+ --accent:#B08D57; --paper:#F7F6F1; --deep:#17221E;
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#FFFEFA;line-height:1.7;letter-spacing:.005em}
+.container{width:min(1180px,calc(100% - 56px))}
+header{background:rgba(255,254,250,.94);border-bottom:1px solid #e8e7e0;backdrop-filter:blur(18px)}
+.nav{height:86px}.brand{font-family:'DM Sans',sans-serif;color:var(--deep);font-size:1.04rem;font-weight:700;letter-spacing:-.35px;gap:13px}
+.brand-mark{width:42px;height:42px;border-radius:4px;background:var(--deep);color:#F7F4EA;font:600 28px 'Playfair Display',Georgia,serif;box-shadow:none;position:relative}
+.brand-mark:after{content:'';position:absolute;inset:5px;border:1px solid rgba(199,171,119,.65)}
+.nav-links{gap:27px;font-size:.83rem;color:#626c64}.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--accent)}
+.nav-cta,.btn{border-radius:3px;padding:13px 22px;font-size:.8rem;letter-spacing:.055em;text-transform:uppercase;font-weight:700}
+.nav-cta,.btn-primary{background:var(--deep);color:#fffdf7;box-shadow:none}.nav-cta:hover,.btn-primary:hover{background:#34483D;transform:translateY(-1px)}
+.menu-toggle{border-radius:3px;color:var(--deep)}
+.hero{position:relative;background:linear-gradient(110deg,#F5F4EE 0%,#FBFAF6 58%,#E8EBE4 100%);padding:112px 0 104px;overflow:hidden}
+.hero:before{content:'';position:absolute;right:-115px;top:-205px;width:610px;height:610px;border:1px solid rgba(176,141,87,.22);border-radius:50%;box-shadow:0 0 0 45px rgba(176,141,87,.035),0 0 0 90px rgba(176,141,87,.025)}
+.hero:after{content:'BOOKS  /  STORIES  /  SCREEN';position:absolute;right:6%;bottom:28px;font-size:.62rem;letter-spacing:.25em;color:#8b9188}
+.hero-grid{position:relative;z-index:1;grid-template-columns:1.08fr .92fr;gap:78px}
+.eyebrow{color:#8B7047;font-size:.68rem;letter-spacing:.22em;font-weight:700}.eyebrow:before{background:var(--accent);width:30px;height:1px}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(3.2rem,5.4vw,5.35rem);line-height:1.02;letter-spacing:-.045em;color:var(--deep);margin:24px 0}
+.hero h1 span{color:#8B7047;font-style:italic}
+.hero p{font-size:1rem;color:#606b62;max-width:590px;line-height:1.85}.hero-actions{margin-top:34px;gap:14px}
+.btn-secondary{border:1px solid #BFC5BA;color:var(--deep);background:transparent}.btn-secondary:hover{background:#EBEDE6}
+.hero-note{font-size:.76rem!important;color:#858c83!important;max-width:560px}
+.visual-card{background:#FFFEFA;border:1px solid #E6E3D9;border-radius:5px;padding:36px;box-shadow:0 28px 70px rgba(30,42,34,.12);transform:none;position:relative}
+.visual-card:before{content:'';position:absolute;inset:9px;border:1px solid #eee9dd;pointer-events:none}
+.visual-top,.visual-card h3,.visual-card p,.steps-mini{position:relative;z-index:1}
+.visual-top{border-bottom:1px solid #e9e5da;padding-bottom:20px}.visual-logo{width:54px;height:54px;border-radius:3px;background:var(--deep);color:#f8f5ed;font:600 35px 'Playfair Display',Georgia,serif}
+.visual-tag{font-size:.62rem;letter-spacing:.14em;color:#806744;background:#F1EEE5;border-radius:2px;padding:8px 10px}
+.visual-card h3{font:500 1.9rem/1.2 'Playfair Display',Georgia,serif;color:var(--deep);margin:28px 0 10px}.visual-card p{font-size:.86rem;color:#68736a}
+.steps-mini{gap:10px;margin-top:25px}.step-mini{background:#F6F5EF;border-radius:3px;padding:13px}.step-num{width:32px;height:32px;border-radius:2px;background:#E6E6DC;color:#5E6D5F;font-size:.72rem}
+.step-mini strong{font-size:.82rem;color:#28352d}.step-mini small{font-size:.72rem;color:#788078}
+section{padding:96px 0}.section-head{max-width:720px;margin-bottom:42px}.section-head h2{font:500 clamp(2.35rem,3.8vw,3.35rem)/1.12 'Playfair Display',Georgia,serif;color:var(--deep);letter-spacing:-.025em;margin:16px 0}.section-head p{color:#69736b;line-height:1.8;font-size:.96rem}
+.soft{background:var(--paper)}.grid-3{gap:18px}.card{border:1px solid #E7E6DE;border-radius:4px;padding:30px;background:#fffefa;box-shadow:0 8px 28px rgba(35,45,37,.035);transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(35,45,37,.08)}
+.icon-box{width:42px;height:42px;border-radius:3px;background:#EAEDE6;color:#8B7047;font-size:1.05rem}.card h3,.company strong,.person h3{color:#26352c}.card h3{font-size:1rem}.card p{font-size:.88rem;line-height:1.75}
+.company-grid{gap:12px}.company{padding:22px;border:1px solid #E5E5DC;border-radius:3px;background:#fffefa;min-height:128px;transition:border-color .2s,transform .2s}.company:hover{border-color:#C3AD88;transform:translateY(-2px)}.company strong{font-size:.92rem}.company span{color:#737c73;font-size:.79rem;line-height:1.6}.company a,.book a{color:#8B7047}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.person{padding:25px 22px;border:1px solid #E7E6DE;background:#fffefa;border-radius:3px}.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#E8E9E1;color:#586A5C;font:600 1.05rem 'Playfair Display',Georgia,serif}.person h3{font:600 1.08rem 'Playfair Display',Georgia,serif;margin:15px 0 2px}.role{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#96794F}.person p{font-size:.8rem;color:#707970;line-height:1.7}
+.book-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.book{padding:14px 14px 20px;border:1px solid #E5E4DC;background:#fffefa;border-radius:3px;display:flex;flex-direction:column}.book-cover{height:190px;display:grid;place-items:center;text-align:center;padding:18px;background:linear-gradient(145deg,#25372E,#526452);color:#F4EFE2;font:500 1.5rem 'Playfair Display',Georgia,serif;letter-spacing:.02em;box-shadow:inset 0 0 0 7px rgba(255,255,255,.08);margin-bottom:17px}.book:nth-child(2) .book-cover{background:linear-gradient(145deg,#463A36,#897263)}.book:nth-child(3) .book-cover{background:linear-gradient(145deg,#343A3A,#69736E)}.book:nth-child(4) .book-cover{background:linear-gradient(145deg,#3A3030,#785B53)}
+.book h3{font:500 1.15rem 'Playfair Display',Georgia,serif;color:#26352c}.book p{font-size:.78rem;color:#788078}.book a{font-size:.76rem;letter-spacing:.03em}
+.process{gap:25px}.process-item{border-top:1px solid #C6B28F;padding-top:20px}.process-item b{font-size:.68rem;color:#96794F;letter-spacing:.16em}.process-item h3{font:600 1.08rem 'Playfair Display',Georgia,serif;color:#26352c}.process-item p{font-size:.83rem;color:#707970;line-height:1.75}
+.form-wrap{gap:38px}.form-aside{background:var(--deep);border-radius:4px;padding:38px;box-shadow:0 18px 42px rgba(25,37,30,.12)}.form-aside .eyebrow{color:#C9B18A!important}.form-aside h3{font:500 2.2rem/1.15 'Playfair Display',Georgia,serif}.form-aside p{color:#D0D7CF;font-size:.88rem}.form-aside a{color:#E5CFA8}.form-card{border:1px solid #E5E4DC;border-radius:4px;padding:32px;box-shadow:0 15px 45px rgba(35,45,37,.06);background:#fffefa}
+.field label{font-size:.76rem;letter-spacing:.02em;color:#465349}.field input,.field select,.field textarea{border:1px solid #DADDD4;border-radius:3px;padding:13px 14px;font-family:'DM Sans',sans-serif;background:#fffefa}.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #E8E3D6;border-color:#A58A61}
+.faq-list{max-width:850px}.faq-item{border-bottom:1px solid #E2E3DB}.faq-item summary{color:#26352c;font-family:'Playfair Display',Georgia,serif;font-size:1.12rem}.faq-item p{color:#707970}
+footer{background:#17221E;color:#d9ded7;padding:60px 0 26px}.footer-brand{color:#fffefa}.footer-grid p,.footer-grid a{color:#b9c3b9}.footer-grid h4{font:600 1rem 'Playfair Display',Georgia,serif}.footer-bottom{border-color:#ffffff20;color:#9ba89c}
+@media(max-width:900px){.hero-grid{gap:36px}.team-grid,.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.container{width:min(100% - 36px,1180px)}.nav{height:72px}.nav-links{top:72px;background:#fffefa}.hero{padding:72px 0 78px}.hero-grid{gap:36px}.hero:before{right:-320px}.hero:after{display:none}.visual-card{padding:27px}.section-head h2{font-size:2.5rem}section{padding:72px 0}.form-wrap{gap:22px}.form-aside{padding:28px}.form-card{padding:24px}}
+@media(max-width:480px){.container{width:calc(100% - 30px)}.hero h1{font-size:3rem}.company-grid,.team-grid,.book-grid,.grid-3,.process,.form-grid{grid-template-columns:1fr}.book-cover{height:210px}.form-card{padding:19px}.section-head h2{font-size:2.2rem}}
+
+
+/* Responsive polish + elevated premium depth */
+:root{
+ --shadow-soft:0 10px 28px rgba(27,39,31,.07),0 2px 7px rgba(27,39,31,.035);
+ --shadow-card:0 18px 42px rgba(27,39,31,.10),0 5px 12px rgba(27,39,31,.045);
+ --shadow-lift:0 28px 64px rgba(27,39,31,.15),0 9px 20px rgba(27,39,31,.06);
+}
+html{scroll-padding-top:96px}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg,video{max-width:100%;height:auto}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(153,126,83,.48);outline-offset:3px}
+header{box-shadow:0 5px 22px rgba(27,39,31,.045)}
+.brand-mark{box-shadow:0 9px 22px rgba(29,41,37,.2),inset 0 1px rgba(255,255,255,.12)}
+.nav-cta,.btn-primary{box-shadow:0 9px 22px rgba(29,41,37,.2),inset 0 1px rgba(255,255,255,.12)}
+.nav-cta:hover,.btn-primary:hover{box-shadow:0 14px 28px rgba(29,41,37,.24)}
+.btn-secondary{box-shadow:0 5px 15px rgba(29,41,37,.045)}
+.visual-card{box-shadow:0 32px 76px rgba(27,39,31,.17),0 10px 24px rgba(27,39,31,.07),inset 0 1px rgba(255,255,255,.9)}
+.card,.person,.book,.company,.form-card{box-shadow:var(--shadow-soft);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.card:hover,.person:hover,.book:hover,.company:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift);border-color:#d4c6a9}
+.book-cover{box-shadow:inset 0 0 0 7px rgba(255,255,255,.09),0 12px 24px rgba(23,34,30,.15)}
+.form-aside{box-shadow:0 22px 50px rgba(23,34,30,.2),inset 0 1px rgba(255,255,255,.08)}
+.form-card{box-shadow:0 22px 55px rgba(27,39,31,.09),0 4px 12px rgba(27,39,31,.035)}
+.field input,.field select,.field textarea{min-height:48px;box-shadow:inset 0 1px 2px rgba(27,39,31,.025)}
+.field textarea{min-height:120px}
+.btn,.nav-cta{min-height:46px}
+.menu-toggle{box-shadow:0 5px 14px rgba(27,39,31,.08);cursor:pointer}
+@media(max-width:1024px){
+ .container{width:min(100% - 44px,1180px)}
+ .nav-links{gap:17px;font-size:.78rem}
+ .hero-grid{gap:42px}
+ .hero h1{font-size:clamp(3rem,6vw,4.6rem)}
+ .company-grid,.team-grid,.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:78px}
+ .container{width:calc(100% - 38px)}
+ .nav{height:72px;gap:12px}
+ .brand{font-size:.95rem;gap:10px;min-width:0}
+ .brand-mark{width:38px;height:38px;flex:0 0 38px;font-size:25px}
+ .menu-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;font-size:1.25rem;flex:0 0 44px}
+ .nav-cta{display:none}
+ .nav-links{display:none;position:absolute;top:72px;left:0;right:0;z-index:30;padding:12px 20px 20px;background:rgba(255,254,250,.985);backdrop-filter:blur(16px);border-bottom:1px solid #e8e7e0;box-shadow:0 18px 30px rgba(27,39,31,.12);gap:0;align-items:stretch}
+ .nav-links.open{display:flex}
+ .nav-links a{padding:13px 8px;border-bottom:1px solid #eeede7;font-size:.9rem}
+ .nav-links a:last-child{border-bottom:0}
+ .hero{padding:66px 0 68px}
+ .hero-grid,.form-wrap{grid-template-columns:minmax(0,1fr)}
+ .hero-grid{gap:34px}
+ .hero h1{font-size:clamp(2.65rem,8vw,4rem);max-width:650px}
+ .hero p{font-size:.96rem}
+ .hero-actions{gap:10px}
+ .hero-actions .btn{flex:1 1 190px;text-align:center;padding:13px 15px}
+ .visual-card{max-width:600px;width:100%;margin:0 auto;padding:28px;box-shadow:0 24px 54px rgba(27,39,31,.15),0 7px 18px rgba(27,39,31,.06)}
+ section{padding:68px 0}
+ .section-head{margin-bottom:30px}
+ .section-head h2{font-size:clamp(2.1rem,6vw,2.7rem)}
+ .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .company-grid,.team-grid,.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .process{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+ .form-wrap{gap:22px}
+ .form-aside,.form-card{padding:26px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+ .footer-grid>div:first-child{grid-column:1/-1}
+ .footer-bottom{line-height:1.7}
+}
+@media(max-width:540px){
+ .container{width:calc(100% - 32px)}
+ .hero{padding:54px 0 58px}
+ .hero h1{font-size:clamp(2.45rem,10.5vw,3.25rem);letter-spacing:-.04em}
+ .hero-actions{display:grid;grid-template-columns:1fr}
+ .hero-actions .btn{width:100%}
+ .visual-card{padding:22px;border-radius:5px}
+ .visual-card:before{inset:6px}
+ .visual-card h3{font-size:1.55rem}
+ .visual-tag{font-size:.55rem;letter-spacing:.08em}
+ section{padding:58px 0}
+ .grid-3,.company-grid,.team-grid,.book-grid,.process,.form-grid{grid-template-columns:minmax(0,1fr)}
+ .card,.person,.company{padding:23px}
+ .book{padding:14px 14px 20px}
+ .book-cover{height:220px}
+ .process{gap:22px}
+ .form-aside,.form-card{padding:22px}
+ .field.full{grid-column:auto}
+ .field input,.field select,.field textarea{font-size:16px}
+ .footer-grid{grid-template-columns:1fr;gap:22px}
+ .footer-grid>div:first-child{grid-column:auto}
+ .footer-bottom{display:grid;gap:8px}
+}
+@media(max-width:360px){
+ .container{width:calc(100% - 26px)}
+ .brand{font-size:.86rem}
+ .brand-mark{width:35px;height:35px;flex-basis:35px}
+ .hero h1{font-size:2.35rem}
+ .visual-card{padding:18px}
+ .visual-tag{max-width:135px;text-align:center}
+ .form-aside,.form-card{padding:18px}
+}
+@media(hover:none){.card:hover,.person:hover,.book:hover,.company:hover{transform:none;box-shadow:var(--shadow-soft)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Go BOOK-inspired colour direction — deep indigo, porcelain and vivid violet */
+:root{
+  --navy:#16085F;
+  --blue:#2D12C8;
+  --sky:#F0EDFF;
+  --ink:#17152A;
+  --muted:#686579;
+  --line:#E8E5EF;
+  --white:#FBF9F5;
+  --shadow:0 24px 70px rgba(20,7,91,.14),0 8px 24px rgba(20,7,91,.07);
+  --shadow-soft:0 14px 38px rgba(20,7,91,.10),0 3px 10px rgba(20,7,91,.045);
+  --radius:18px;
+}
+body{background:#FBF9F5;color:#17152A}
+header{background:rgba(251,249,245,.94);border-bottom:1px solid rgba(22,8,95,.10);box-shadow:0 5px 22px rgba(20,7,91,.045)}
+.brand{color:#16085F}
+.brand-mark,.visual-logo{background:#2100B8;box-shadow:0 10px 28px rgba(33,0,184,.28)}
+.nav-links{color:#39364A}
+.nav-links a:hover{color:#2D12C8}
+.nav-cta,.btn-primary{background:#2100B8;color:#fff;box-shadow:0 10px 26px rgba(33,0,184,.26),0 3px 8px rgba(33,0,184,.12)}
+.nav-cta:hover,.btn-primary:hover{background:#16085F;box-shadow:0 15px 34px rgba(33,0,184,.32);transform:translateY(-3px)}
+.menu-toggle{color:#16085F;border-color:#DED9F0;background:#FBF9F5}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(75,48,207,.42),transparent 34%),
+    radial-gradient(ellipse at 5% 100%,rgba(47,24,157,.48),transparent 42%),
+    #10075B;
+  padding:104px 0 96px;
+}
+.hero:before{
+  content:"";position:absolute;z-index:-1;width:560px;height:560px;border:1px solid rgba(255,255,255,.09);
+  border-radius:50%;right:-170px;top:-250px;box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.018);
+}
+.hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(115deg,rgba(9,4,54,.10),transparent 58%,rgba(51,29,161,.12));pointer-events:none}
+.hero .eyebrow{color:#B9B0F5}
+.hero .eyebrow:before{background:#8F7EFF}
+.hero h1{color:#fff;font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:-.055em;line-height:.99}
+.hero h1 span{color:#C7BDFF}
+.hero p{color:rgba(255,255,255,.78)}
+.hero-note{color:rgba(255,255,255,.58)!important}
+.hero .btn-primary{background:#fff;color:#1A0A78;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.hero .btn-primary:hover{background:#EDE9FF;color:#16085F}
+.hero .btn-secondary{background:transparent;border:1px solid rgba(255,255,255,.38);color:#fff}
+.hero .btn-secondary:hover{background:rgba(255,255,255,.10)}
+.visual-card{
+  background:#FBF9F5;border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 32px 90px rgba(0,0,0,.30),0 12px 32px rgba(0,0,0,.18);
+  border-radius:22px;transform:rotate(.6deg)
+}
+.visual-card h3,.section-head h2{color:#16085F}
+.visual-card p{color:#686579}
+.visual-tag{background:#EAE5FF;color:#3218A8}
+.step-mini{background:#F0EDFF}
+.step-num{background:#DED7FF;color:#2100B8}
+section{background:#FBF9F5}
+.soft{background:#F1EFF8}
+.section-head h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.035em}
+.eyebrow{color:#3218A8}
+.eyebrow:before{background:#8A78E8}
+.card,.person,.company,.book,.form-card,.faq-item{
+  border-color:#E6E1F0;
+  box-shadow:0 12px 34px rgba(24,10,91,.075),0 3px 9px rgba(24,10,91,.035);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.card:hover,.person:hover,.company:hover,.book:hover{
+  transform:translateY(-6px);border-color:#D2C9F4;
+  box-shadow:0 22px 52px rgba(24,10,91,.14),0 7px 18px rgba(24,10,91,.07);
+}
+.icon-box{background:#EAE5FF;color:#3218B8}
+.card h3,.company strong,.person h3,.book h3,.faq-item summary,.process-item h3{color:#21145F}
+.avatar{background:linear-gradient(145deg,#DCD5FF,#F4F1FF);color:#2100B8}
+.person .role,.book a,.process-item b{color:#3218B8}
+.book-cover{background:linear-gradient(145deg,#E6E0FF,#F7F5FF);color:#3218A8;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.process-item{border-top-color:#A99AEF}
+.company-note{background:#EAE5FF;color:#453A78}
+.form-aside{background:linear-gradient(145deg,#10075B 0%,#2410A0 100%);box-shadow:0 24px 55px rgba(20,7,91,.24)}
+.form-card{background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #E5DFFF;border-color:#725DE0}
+footer{background:#10075B;color:#E9E6FF}
+.footer-grid p,.footer-grid a{color:#C5BFF0}
+.footer-bottom{border-top-color:rgba(255,255,255,.16);color:#B7AFE9}
+@media(max-width:760px){
+  .hero{padding:68px 0 72px}
+  .hero h1{font-size:clamp(2.65rem,9vw,4.1rem);line-height:1.02}
+  .hero-grid{gap:34px}
+  .visual-card{transform:none;box-shadow:0 22px 54px rgba(0,0,0,.25),0 7px 20px rgba(0,0,0,.14)}
+  .nav-links{background:#FBF9F5;box-shadow:0 18px 28px rgba(20,7,91,.10)}
+  .card:hover,.person:hover,.company:hover,.book:hover{transform:none}
+}
+@media(max-width:540px){
+  .hero{padding:56px 0 60px}
+  .hero h1{font-size:clamp(2.45rem,11vw,3.25rem)}
+  .hero p{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.person,.company,.book{transition:none}
+}
+
+
+/* Amazon-linked book cover presentation */
+.book-cover{height:265px!important;display:flex!important;align-items:center;justify-content:center;overflow:hidden;padding:0!important;background:#F3F0FA!important;border-radius:12px!important;box-shadow:0 14px 32px rgba(16,7,91,.16),0 3px 9px rgba(16,7,91,.08)!important;}
+.book-cover img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#F3F0FA;}
+.book-cover span{padding:20px;color:#3218A8;font:600 1.35rem Georgia,serif;text-align:center;}
+.book-cover:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(16,7,91,.22)!important;}
+@media(max-width:760px){.book-cover{height:250px!important}}
+@media(max-width:480px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}.book{padding:10px!important}.book-cover{height:210px!important}.book h3{font-size:.96rem!important}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Book2Screen Reach home"><span class="brand-mark">B</span><span>Book2Screen Reach</span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a><a href="#network">Industry Network</a><a href="#team">Our Team</a><a href="#books">Book Examples</a><a href="#process">How It Works</a>
+    </nav>
+    <a class="nav-cta" href="#submit">Submit a Book</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Literary works. Screen possibilities.</span>
+      <h1>Your story deserves to be <span>considered</span> for the screen.</h1>
+      <p>Book2Screen Reach helps authors prepare their literary work for film and television consideration. We support the process of presenting distinctive stories to relevant industry professionals and potential adaptation pathways.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#submit">Explore a Submission</a><a class="btn btn-secondary" href="#process">Discover How It Works</a></div>
+      <p class="hero-note">A submission is an opportunity for consideration, not a promise of representation, acquisition or adaptation.</p>
+    </div>
+    <div class="visual-card">
+      <div class="visual-top"><div class="visual-logo">B</div><span class="visual-tag">AUTHOR SUBMISSIONS</span></div>
+      <h3>From the written page to screen potential.</h3>
+      <p>A clear, thoughtful process for authors exploring screen adaptation possibilities.</p>
+      <div class="steps-mini">
+        <div class="step-mini"><span class="step-num">01</span><div><strong>Share your book</strong><small>Tell us about your work and its rights status.</small></div></div>
+        <div class="step-mini"><span class="step-num">02</span><div><strong>Initial review</strong><small>Assess genre, story and adaptation potential.</small></div></div>
+        <div class="step-mini"><span class="step-num">03</span><div><strong>Consider next steps</strong><small>Discuss suitable, verified submission routes.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+ <div class="container">
+  <div class="section-head"><span class="eyebrow">Who we are</span><h2>Helping stories explore their next chapter.</h2><p>Book2Screen Reach is an author-support organization focused on the possibilities that can emerge when compelling books are considered for film and television. Our aim is to make the submission journey clearer, more organized and more accessible to writers.</p></div>
+  <div class="grid-3">
+   <article class="card"><div class="icon-box">✦</div><h3>Author-focused guidance</h3><p>We help authors understand the information and materials commonly needed when exploring screen opportunities.</p></article>
+   <article class="card"><div class="icon-box">⌕</div><h3>Thoughtful evaluation</h3><p>We consider a book's genre, premise, audience, rights information and potential screen themes.</p></article>
+   <article class="card"><div class="icon-box">↗</div><h3>Submission preparation</h3><p>We help organize project information and identify appropriate next steps where a legitimate submission route exists.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="network">
+ <div class="container">
+  <div class="section-head center"><span class="eyebrow">Industry landscape</span><h2>Production companies and adaptation interests</h2><p>Our team identifies production companies whose interests may align with a book and, where an appropriate submission route is available, helps present standout stories for screen consideration. Selection for submission or further review does not guarantee that a book will be optioned, acquired or adapted for film or television.</p></div>
+  <div class="company-grid">
+   <div class="company"><strong>Hello Sunshine</strong><span>Commercial fiction, thrillers and female-driven stories.</span></div>
+   <div class="company"><strong>Color Force</strong><span>Major franchises and bestselling novels.</span></div>
+   <div class="company"><strong>Made Up Stories</strong><span>Literary adaptations for film and television.</span></div>
+   <div class="company"><strong>21 Laps Entertainment</strong><span>Science fiction, fantasy and dramatic stories.</span></div>
+   <div class="company"><strong>Blumhouse Productions</strong><span>Horror, suspense and thriller storytelling.</span><a href="https://www.blumhouse.com/" target="_blank" rel="noopener">Official website ↗</a></div>
+   <div class="company"><strong>Temple Hill Entertainment</strong><span>Young adult, romance and dramatic adaptations.</span><a href="https://www.templehillent.com/" target="_blank" rel="noopener">Official website ↗</a></div>
+   <div class="company"><strong>Plan B Entertainment</strong><span>Literary fiction, historical and prestige stories.</span><a href="http://www.planbentertainment.com/" target="_blank" rel="noopener">Official website ↗</a></div>
+   <div class="company"><strong>A2</strong><span>Independent film projects and genre storytelling.</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="team">
+ <div class="container">
+  <div class="section-head"><span class="eyebrow">The people behind the process</span><h2>Author support team</h2><p>Proposed role descriptions for the team profiles. Confirm each person's actual title and responsibilities before publishing.</p></div>
+  <div class="team-grid">
+   <article class="person"><div class="avatar">MJ</div><h3>Mac James</h3><div class="role">Director of Author Relations</div><p>Proposed focus: author communication, relationship management and guidance throughout the submission journey.</p></article>
+   <article class="person"><div class="avatar">LM</div><h3>Lucas Moore</h3><div class="role">Literary Submissions Manager</div><p>Proposed focus: coordinating incoming book information, submission materials and author updates.</p></article>
+   <article class="person"><div class="avatar">SJ</div><h3>Sintia Jacob</h3><div class="role">Head of Literary Evaluation</div><p>Proposed focus: organizing initial story assessments, genre information and project summaries.</p></article>
+   <article class="person"><div class="avatar">MB</div><h3>Macus Blake</h3><div class="role">Industry Outreach Manager</div><p>Proposed focus: researching appropriate industry contacts and verifying submission procedures.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="books">
+ <div class="container">
+  <div class="section-head"><span class="eyebrow">Previous submission titles</span><h2>Stories across genres</h2><p>The following titles were supplied by Book2Screen Reach as examples from its previous submission activity. Select a title to view its public Amazon listing.</p></div>
+  <div class="book-grid">
+   <article class="book">
+    <a class="book-cover" href="https://www.amazon.com/dp/B07GV4LR55" target="_blank" rel="noopener" aria-label="View Blood Throne on Amazon">
+     <img src="https://images-na.ssl-images-amazon.com/images/P/B07GV4LR55.01._SCLZZZZZZZ_.jpg" alt="Blood Throne book cover" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+     <span hidden>Blood Throne</span>
+    </a>
+    <h3>Blood Throne</h3><p>Fantasy · Caria Empire</p><a href="https://www.amazon.com/dp/B07GV4LR55" target="_blank" rel="noopener">View on Amazon ↗</a>
+   </article>
+   <article class="book">
+    <a class="book-cover" href="https://www.amazon.com/dp/B0BCLZJK15" target="_blank" rel="noopener" aria-label="View The Hungry Wolf on Amazon">
+     <img src="https://images-na.ssl-images-amazon.com/images/P/B0BCLZJK15.01._SCLZZZZZZZ_.jpg" alt="The Hungry Wolf book cover" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+     <span hidden>The Hungry Wolf</span>
+    </a>
+    <h3>The Hungry Wolf</h3><p>Paranormal romance</p><a href="https://www.amazon.com/dp/B0BCLZJK15" target="_blank" rel="noopener">View on Amazon ↗</a>
+   </article>
+   <article class="book">
+    <a class="book-cover" href="https://www.amazon.com/dp/B000FBFOH8" target="_blank" rel="noopener" aria-label="View Night Mare on Amazon">
+     <img src="https://images-na.ssl-images-amazon.com/images/P/B000FBFOH8.01._SCLZZZZZZZ_.jpg" alt="Night Mare book cover" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+     <span hidden>Night Mare</span>
+    </a>
+    <h3>Night Mare</h3><p>Xanth series · Book 6</p><a href="https://www.amazon.com/dp/B000FBFOH8" target="_blank" rel="noopener">View on Amazon ↗</a>
+   </article>
+   <article class="book">
+    <a class="book-cover" href="https://www.amazon.com/dp/B0F48NHKPL" target="_blank" rel="noopener" aria-label="View Dark Soul on Amazon">
+     <img src="https://images-na.ssl-images-amazon.com/images/P/B0F48NHKPL.01._SCLZZZZZZZ_.jpg" alt="Dark Soul book cover" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+     <span hidden>Dark Soul</span>
+    </a>
+    <h3>Dark Soul</h3><p>Paranormal fiction</p><a href="https://www.amazon.com/dp/B0F48NHKPL" target="_blank" rel="noopener">View on Amazon ↗</a>
+   </article>
+  </div>
+  
+  <div style="margin-top:30px"><h3 style="color:#17395f;font:500 1.45rem Georgia;margin:0 0 15px">Genres we consider</h3><div class="company-grid"><div class="company"><strong>Fantasy & Speculative</strong><span>Epic fantasy, paranormal and imaginative worlds.</span></div><div class="company"><strong>Romance</strong><span>Contemporary, paranormal and relationship-led stories.</span></div><div class="company"><strong>Thriller & Suspense</strong><span>High-stakes plots, mystery and psychological tension.</span></div><div class="company"><strong>Horror</strong><span>Supernatural, atmospheric and suspense-driven fiction.</span></div><div class="company"><strong>Science Fiction</strong><span>Speculative futures, technology and social themes.</span></div><div class="company"><strong>Historical Fiction</strong><span>Period settings and character-led historical narratives.</span></div><div class="company"><strong>Literary Fiction</strong><span>Distinctive voices, complex characters and themes.</span></div><div class="company"><strong>Non-fiction</strong><span>Selected biography, memoir and narrative non-fiction.</span></div></div></div>
+ </div>
+</section>
+
+<section id="process">
+ <div class="container">
+  <div class="section-head"><span class="eyebrow">The process</span><h2>A clear path for authors</h2><p>Each project is different. These steps explain the intended workflow without suggesting that every book will be forwarded to a studio.</p></div>
+  <div class="process">
+   <div class="process-item"><b>STEP 01</b><h3>Submit your details</h3><p>Provide your book title, genre, synopsis, publication information and contact details.</p></div>
+   <div class="process-item"><b>STEP 02</b><h3>Initial assessment</h3><p>We review the information supplied and may request additional materials or rights clarification.</p></div>
+   <div class="process-item"><b>STEP 03</b><h3>Discuss suitability</h3><p>If appropriate, we discuss possible routes and any verified submission requirements.</p></div>
+   <div class="process-item"><b>STEP 04</b><h3>Receive an update</h3><p>Authors receive a status update. Industry decisions remain entirely with the relevant rights holders and production companies.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="submit">
+ <div class="container form-wrap">
+  <div class="form-aside"><span class="eyebrow" style="color:#c8e0fa">Start a conversation</span><h3>Tell us about your book.</h3><p>Introduce your book to our team. Share your project details and our team will review the information and follow up about possible next steps.</p><p>Questions? Email <a href="mailto:support@booktoscreenhelp.group">support@booktoscreenhelp.group</a>.</p></div>
+  <div class="form-card">
+   <form id="bookForm" onsubmit="handleSubmit(event)">
+    <div class="form-grid">
+     <div class="field"><label for="author">Author name *</label><input id="author" name="author" required placeholder="Your full name"></div>
+     <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+     <div class="field"><label for="title">Book title *</label><input id="title" name="title" required placeholder="Title of your book"></div>
+     <div class="field"><label for="genre">Genre *</label><select id="genre" name="genre" required><option value="">Select a genre</option><option>Fantasy</option><option>Science Fiction</option><option>Romance</option><option>Thriller / Suspense</option><option>Mystery / Crime</option><option>Horror</option><option>Historical Fiction</option><option>Literary Fiction</option><option>Other adult fiction</option><option>Non-fiction</option></select></div>
+     <div class="field"><label for="published">Publication status</label><select id="published" name="published"><option>Published</option><option>Self-published</option><option>Unpublished manuscript</option><option>Coming soon</option></select></div>
+     <div class="field"><label for="rights">Screen rights status</label><select id="rights" name="rights"><option value="">Please select</option><option>I control the screen rights</option><option>Rights are shared / represented</option><option>I'm not sure</option></select></div>
+     <div class="field full"><label for="amazon">Book or retailer link</label><input id="amazon" name="book_link" type="url" placeholder="https://..."></div>
+     <div class="field full"><label for="synopsis">Short synopsis *</label><textarea id="synopsis" name="synopsis" required placeholder="Introduce the story, central character and main conflict."></textarea></div>
+     <div class="field full"><label><input type="checkbox" required style="width:auto;margin-right:8px">I confirm that I am authorized to share these details and understand that submission does not guarantee representation, forwarding, acquisition or adaptation.</label></div>
+     <div class="field full"><button class="btn btn-primary" type="submit" style="border:0;cursor:pointer">Prepare Submission Enquiry</button></div>
+    </div>
+    <p class="form-status" id="formStatus" role="status">Your email draft is ready. Review it in your email application before sending.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="container">
+  <div class="section-head center"><span class="eyebrow">Here to help</span><h2>Frequently asked questions</h2><p>Helpful information about sharing your book and exploring screen opportunities.</p></div>
+  <div class="faq-list">
+   <details class="faq-item"><summary>What happens after I submit my book?</summary><p>Our team reviews the information you provide, considers the story and its genre, and contacts you if we need further details or would like to discuss possible next steps.</p></details>
+   <details class="faq-item"><summary>What types of books can I submit?</summary><p>We welcome adult and general-audience stories across genres such as romance, fantasy, science fiction, thriller, mystery, horror, historical fiction and literary fiction. Children's books are not part of our current submission focus.</p></details>
+   <details class="faq-item"><summary>Does being selected for submission guarantee a screen adaptation?</summary><p>No. Being selected by our team for submission or further consideration is an important step, but it does not guarantee that a production company will acquire, option or adapt the book. Final decisions are made by the relevant production company and rights holders.</p></details>
+   <details class="faq-item"><summary>Do I need to own the film and television rights?</summary><p>You should be able to confirm who controls the screen rights to your book. If an agent, publisher or another party represents those rights, please let us know when you submit your details.</p></details>
+   <details class="faq-item"><summary>How will your team contact me?</summary><p>Our team will use the email address you provide in your submission. You can also contact us directly at <a href="mailto:support@booktoscreenhelp.group">support@booktoscreenhelp.group</a>.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div><a class="brand footer-brand" href="#home"><span class="brand-mark">B</span><span>Book2Screen Reach</span></a><p>Helping authors explore pathways from the written page to screen consideration.</p></div>
+   <div><h4>Explore</h4><div class="footer-links"><a href="#about">About us</a><a href="#network">Industry network</a><a href="#team">Our team</a><a href="#process">How it works</a></div></div>
+   <div><h4>Contact</h4><div class="footer-links"><a href="mailto:support@booktoscreenhelp.group">support@booktoscreenhelp.group</a><a href="#submit">Submit a book enquiry</a></div></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> Book2Screen Reach. All rights reserved.</span><span>Supporting authors as they explore screen opportunities for their stories.</span></div>
+ </div>
+</footer>
+<script>
+function toggleMenu(){const nav=document.getElementById('navLinks');const btn=document.querySelector('.menu-toggle');const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));}
+document.querySelectorAll('#navLinks a').forEach(link=>link.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');}));
+document.getElementById('year').textContent=new Date().getFullYear();
+function handleSubmit(event){
+ event.preventDefault();
+ const form=event.target;
+ const data=new FormData(form);
+ const subject=encodeURIComponent('Book submission enquiry: '+data.get('title'));
+ const body=encodeURIComponent(
+ 'Author: '+data.get('author')+'\nEmail: '+data.get('email')+'\nBook: '+data.get('title')+
+ '\nGenre: '+data.get('genre')+'\nPublication status: '+data.get('published')+
+ '\nScreen rights: '+(data.get('rights')||'Not specified')+'\nBook link: '+(data.get('book_link')||'Not provided')+
+ '\n\nSynopsis:\n'+data.get('synopsis')
+ );
+ document.getElementById('formStatus').style.display='block';
+ window.location.href='mailto:support@booktoscreenhelp.group?subject='+subject+'&body='+body;
+}
+</script>
+</body>
+</html>
